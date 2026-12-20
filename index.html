@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiệm Sushi Của Trâm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <!-- Decorative Japanese Noren Roof & HUD -->
+    <header class="shop-header">
+      <div class="noren-strip" aria-hidden="true">
+        <span class="noren-panel"></span>
+        <span class="noren-panel"></span>
+        <span class="noren-panel"></span>
+        <span class="noren-panel"></span>
+        <span class="noren-panel"></span>
+        <span class="noren-panel"></span>
+        <span class="noren-panel"></span>
+        <span class="noren-panel"></span>
+      </div>
+
+      <div class="header-bar">
+        <div class="brand-sign">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="38" height="38">
+              <circle cx="24" cy="24" r="22" fill="#FFF7E6" stroke="#D94E4E" stroke-width="3" />
+              <ellipse cx="24" cy="29" rx="14" ry="8" fill="#FFFFFF" stroke="#5A3921" stroke-width="2" />
+              <path d="M11 26 C14 15, 34 15, 37 26 C31 28, 17 28, 11 26 Z" fill="#FF7B54" stroke="#5A3921" stroke-width="2" />
+              <path d="M16 20 L20 25 M22 18 L26 25 M28 19 L32 25" stroke="#FFE3D3" stroke-width="2" stroke-linecap="round" />
+              <rect x="21" y="17" width="6" height="17" rx="2" fill="#2A3B2C" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Tiệm Sushi Của Trâm</h1>
+            <span class="brand-subtitle">Băng chuyền vui nhộn • Phục vụ thật nhanh!</span>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <div class="hud-pill hud-money" title="Tiền kiếm được">
+            <span class="hud-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="22" height="22">
+                <circle cx="14" cy="14" r="12" fill="#FFD15C" stroke="#B77416" stroke-width="2.2" />
+                <circle cx="14" cy="14" r="8.5" fill="none" stroke="#FFF2B2" stroke-width="1.5" stroke-dasharray="3 2" />
+                <text x="14" y="18.5" text-anchor="middle" font-size="12" font-weight="800" fill="#8C5308">đ</text>
+              </svg>
+            </span>
+            <div class="hud-meta">
+              <span class="hud-label">Doanh thu</span>
+              <strong id="scoreDisplay">0đ</strong>
+            </div>
+          </div>
+
+          <div class="hud-pill hud-timer" id="timerPill" title="Thời gian ca làm">
+            <span class="hud-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="22" height="22">
+                <circle cx="14" cy="15" r="10.5" fill="#FFF8EE" stroke="#C84B4B" stroke-width="2.2" />
+                <path d="M11 3.5 H17 M14 3.5 V6" stroke="#C84B4B" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M14 15 V9.5 M14 15 L18 17.5" stroke="#5A3921" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="hud-meta">
+              <span class="hud-label">Ca làm</span>
+              <strong id="timerDisplay">01:30</strong>
+            </div>
+          </div>
+
+          <div class="hud-pill hud-served" title="Số khách hài lòng">
+            <span class="hud-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="22" height="22">
+                <path d="M14 23.5 C14 23.5 4.5 17.4 4.5 10.7 C4.5 7.4 7 5 10 5 C12 5 13.3 6.1 14 7.4 C14.7 6.1 16 5 18 5 C21 5 23.5 7.4 23.5 10.7 C23.5 17.4 14 23.5 14 23.5 Z" fill="#FF6B81" stroke="#A83246" stroke-width="2" />
+              </svg>
+            </span>
+            <div class="hud-meta">
+              <span class="hud-label">Khách vui</span>
+              <strong id="servedDisplay">0</strong>
+            </div>
+          </div>
+
+          <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="Bật/Tắt âm thanh" title="Bật/Tắt âm thanh">
+            <svg id="soundOnIcon" viewBox="0 0 24 24" width="20" height="20">
+              <path d="M4 9.5H8.2L13.5 5V19L8.2 14.5H4V9.5Z" fill="#5A3921" />
+              <path d="M16.5 8.5C17.8 9.6 18.5 10.8 18.5 12C18.5 13.2 17.8 14.4 16.5 15.5" fill="none" stroke="#5A3921" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M19 6C21 7.7 22 9.7 22 12C22 14.3 21 16.3 19 18" fill="none" stroke="#5A3921" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <svg id="soundOffIcon" viewBox="0 0 24 24" width="20" height="20" hidden>
+              <path d="M4 9.5H8.2L13.5 5V19L8.2 14.5H4V9.5Z" fill="#9A816B" />
+              <path d="M16.5 9L21.5 15M21.5 9L16.5 15" stroke="#C84B4B" stroke-width="2.3" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Stage: Dining Seats + Conveyor Belt Canvas -->
+    <main class="stage-wrapper">
+      <div class="canvas-frame">
+        <canvas id="gameCanvas" width="960" height="365" aria-label="Khu vực khách ngồi và băng chuyền sushi"></canvas>
+
+        <!-- Combo Toast inside canvas frame -->
+        <div id="comboBadge" class="combo-badge" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <!-- Start Screen Overlay (covers entire game shell cleanly on all viewports) -->
+    <div id="startOverlay" class="overlay visible" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+      <div class="modal-card start-card">
+        <div class="sakura-decor sakura-left" aria-hidden="true"></div>
+        <div class="sakura-decor sakura-right" aria-hidden="true"></div>
+
+        <div class="mascot-wrap" aria-hidden="true">
+          <svg viewBox="0 0 140 124" width="124" height="110">
+            <!-- Background halo -->
+            <circle cx="70" cy="64" r="54" fill="#FFE8D6" stroke="#F7B267" stroke-width="3" />
+            <!-- Hair back -->
+            <path d="M36 60 C34 92, 46 106, 70 106 C94 106, 106 92, 104 60 Z" fill="#4A2E2B" />
+            <!-- Chef coat -->
+            <path d="M40 112 C42 90, 54 84, 70 84 C86 84, 98 90, 100 112 Z" fill="#FFFFFF" stroke="#5A3921" stroke-width="2.5" />
+            <path d="M58 86 L70 99 L82 86" fill="none" stroke="#E85D5D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Head -->
+            <circle cx="70" cy="58" r="28" fill="#FFE0C8" stroke="#5A3921" stroke-width="2.5" />
+            <!-- Bangs -->
+            <path d="M42 54 C44 31, 96 31, 98 54 C91 45, 83 49, 77 43 C70 49, 61 48, 54 43 C49 48, 45 50, 42 54 Z" fill="#4A2E2B" />
+            <!-- Side buns -->
+            <circle cx="42" cy="39" r="10" fill="#4A2E2B" stroke="#5A3921" stroke-width="2" />
+            <circle cx="98" cy="39" r="10" fill="#4A2E2B" stroke="#5A3921" stroke-width="2" />
+            <circle cx="43" cy="39" r="4" fill="#FF8FA3" />
+            <circle cx="97" cy="39" r="4" fill="#FF8FA3" />
+            <!-- Hachimaki chef headband -->
+            <path d="M44 43 Q70 34 96 43 L95 49 Q70 41 45 49 Z" fill="#FFFDF8" stroke="#5A3921" stroke-width="2" />
+            <circle cx="70" cy="41.5" r="4.5" fill="#E85D5D" />
+            <!-- Cute happy eyes & blush -->
+            <path d="M55 61 Q59 56 63 61" fill="none" stroke="#4A2E2B" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M77 61 Q81 56 85 61" fill="none" stroke="#4A2E2B" stroke-width="2.8" stroke-linecap="round" />
+            <ellipse cx="52" cy="67" rx="5" ry="3" fill="#FF9EB5" opacity="0.75" />
+            <ellipse cx="88" cy="67" rx="5" ry="3" fill="#FF9EB5" opacity="0.75" />
+            <path d="M64 68 Q70 75 76 68" fill="none" stroke="#5A3921" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Held sushi plate -->
+            <ellipse cx="106" cy="96" rx="22" ry="9" fill="#FF6B6B" stroke="#5A3921" stroke-width="2.2" />
+            <ellipse cx="106" cy="95" rx="16" ry="5.5" fill="#FFF7EB" />
+            <ellipse cx="106" cy="92" rx="10" ry="5" fill="#FFFFFF" stroke="#5A3921" stroke-width="1.6" />
+            <path d="M97 90 C99 82, 113 82, 115 90 Z" fill="#FF7B54" stroke="#5A3921" stroke-width="1.6" />
+          </svg>
+        </div>
+
+        <h2 id="startTitle">Chào mừng đến Tiệm Sushi Của Trâm!</h2>
+        <p class="modal-desc">
+          Chọn <strong>2 nguyên liệu</strong> đúng công thức, đặt đĩa sushi lên băng chuyền để phục vụ các vị khách dễ thương trong ca làm <strong>90 giây</strong>!
+        </p>
+
+        <div class="start-recipes">
+          <div class="mini-recipe">
+            <span class="mini-tag">Cơm nắm</span>
+            <span>Cơm + Rong biển</span>
+            <em>25.000đ</em>
+          </div>
+          <div class="mini-recipe">
+            <span class="mini-tag">Sushi Cá hồi</span>
+            <span>Cơm + Cá hồi</span>
+            <em>35.000đ</em>
+          </div>
+          <div class="mini-recipe">
+            <span class="mini-tag">Sushi Tôm</span>
+            <span>Cơm + Tôm</span>
+            <em>40.000đ</em>
+          </div>
+        </div>
+
+        <div class="best-score-line" id="startBestScore" hidden>
+          🏆 Kỷ lục cao nhất: <strong id="startBestValue">0đ</strong>
+        </div>
+
+        <button id="startBtn" class="primary-btn big-btn" type="button">
+          Bắt đầu ca làm (90 giây)
+        </button>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="endOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+      <div class="modal-card end-card">
+        <div class="rank-ribbon" id="endRankBadge">Đầu bếp chăm chỉ</div>
+        <h2 id="endTitle">Hết giờ ca làm!</h2>
+        <p class="modal-desc" id="endSubtitle">Trâm đã phục vụ tiệm sushi thật tuyệt vời!</p>
+
+        <div class="score-summary-grid">
+          <div class="summary-box highlight">
+            <span>Tiền kiếm được</span>
+            <strong id="finalScore">0đ</strong>
+          </div>
+          <div class="summary-box">
+            <span>Kỷ lục cao nhất</span>
+            <strong id="finalBestScore">0đ</strong>
+          </div>
+          <div class="summary-box">
+            <span>Khách hài lòng</span>
+            <strong id="finalServed">0</strong>
+          </div>
+          <div class="summary-box">
+            <span>Khách bỏ đi</span>
+            <strong id="finalMissed">0</strong>
+          </div>
+        </div>
+
+        <button id="restartBtn" class="primary-btn big-btn" type="button">
+          Chơi lại ca mới
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Kitchen Counter + Recipe Board -->
+    <section class="kitchen-panel" aria-label="Quầy bếp chế biến sushi">
+      <!-- 1. Ingredients Tray -->
+      <div class="kitchen-box ingredients-box">
+        <div class="box-title">
+          <span>Quầy nguyên liệu</span>
+          <small>Chọn 2 món (Phím 1–4)</small>
+        </div>
+        <div class="ingredients-grid">
+          <button class="ingredient-btn" data-ingredient="rice" type="button">
+            <span class="key-hint">1</span>
+            <span class="ing-art" aria-hidden="true">
+              <svg viewBox="0 0 64 56" width="54" height="46">
+                <path d="M12 31 C12 45, 22 50, 32 50 C42 50, 52 45, 52 31 Z" fill="#D94E4E" stroke="#5A3921" stroke-width="2.5" />
+                <path d="M22 49 H42" stroke="#5A3921" stroke-width="3" stroke-linecap="round" />
+                <path d="M14 31 C15 16, 24 12, 32 13 C40 12, 49 16, 50 31 Z" fill="#FFFFFF" stroke="#5A3921" stroke-width="2.3" />
+                <circle cx="24" cy="23" r="2.2" fill="#EFE7DC" />
+                <circle cx="33" cy="19" r="2.4" fill="#EFE7DC" />
+                <circle cx="40" cy="24" r="2.1" fill="#EFE7DC" />
+                <path d="M24 9 Q22 5 25 3 M34 8 Q32 4 35 2 M42 10 Q40 6 43 4" fill="none" stroke="#B6C6D4" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="ing-name">Cơm</span>
+          </button>
+
+          <button class="ingredient-btn" data-ingredient="seaweed" type="button">
+            <span class="key-hint">2</span>
+            <span class="ing-art" aria-hidden="true">
+              <svg viewBox="0 0 64 56" width="54" height="46">
+                <rect x="16" y="13" width="34" height="34" rx="5" transform="rotate(-7 33 30)" fill="#1F3B2C" stroke="#112118" stroke-width="2.3" />
+                <rect x="13" y="11" width="34" height="34" rx="5" transform="rotate(4 30 28)" fill="#2B523C" stroke="#16291E" stroke-width="2.3" />
+                <path d="M21 20 H39 M20 27 H38 M21 34 H36" stroke="#447A5B" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
+                <circle cx="38" cy="19" r="1.5" fill="#77B891" />
+                <circle cx="25" cy="38" r="1.5" fill="#77B891" />
+              </svg>
+            </span>
+            <span class="ing-name">Rong biển</span>
+          </button>
+
+          <button class="ingredient-btn" data-ingredient="salmon" type="button">
+            <span class="key-hint">3</span>
+            <span class="ing-art" aria-hidden="true">
+              <svg viewBox="0 0 64 56" width="54" height="46">
+                <path d="M9 36 C12 18, 30 12, 55 18 C57 28, 49 43, 27 44 C17 44, 11 41, 9 36 Z" fill="#FF784F" stroke="#5A3921" stroke-width="2.4" />
+                <path d="M18 39 C22 30, 27 23, 32 17 M29 42 C33 32, 38 24, 43 18 M40 39 C44 32, 47 26, 50 21" fill="none" stroke="#FFE3D6" stroke-width="3" stroke-linecap="round" />
+                <ellipse cx="22" cy="24" rx="4" ry="2" transform="rotate(-24 22 24)" fill="#FFC5AE" opacity="0.8" />
+              </svg>
+            </span>
+            <span class="ing-name">Cá hồi</span>
+          </button>
+
+          <button class="ingredient-btn" data-ingredient="shrimp" type="button">
+            <span class="key-hint">4</span>
+            <span class="ing-art" aria-hidden="true">
+              <svg viewBox="0 0 64 56" width="54" height="46">
+                <!-- Tail fan -->
+                <path d="M44 33 L56 26 L54 37 Z M44 35 L55 43 L46 45 Z" fill="#E84A5F" stroke="#5A3921" stroke-width="2" stroke-linejoin="round" />
+                <!-- Curled shrimp body -->
+                <path d="M12 31 C11 16, 26 11, 39 17 C48 21, 50 30, 44 35 C37 39, 30 35, 31 28 C32 24, 24 23, 21 29 C19 34, 14 36, 12 31 Z" fill="#FF9270" stroke="#5A3921" stroke-width="2.4" />
+                <!-- Stripes -->
+                <path d="M21 17 L24 24 M30 15 L31 23 M39 19 L36 26" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="ing-name">Tôm</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Assembly Board & Action Buttons -->
+      <div class="kitchen-box prep-box">
+        <div class="box-title">
+          <span>Thớt ghép sushi</span>
+          <small id="prepStatusHint">Chọn 2 nguyên liệu</small>
+        </div>
+
+        <div class="prep-workspace">
+          <div class="prep-slots">
+            <button type="button" class="prep-slot" id="slot0" title="Bấm để bỏ nguyên liệu này">
+              <span class="slot-placeholder">1</span>
+            </button>
+            <span class="prep-op">+</span>
+            <button type="button" class="prep-slot" id="slot1" title="Bấm để bỏ nguyên liệu này">
+              <span class="slot-placeholder">2</span>
+            </button>
+            <span class="prep-op">=</span>
+            <div class="prep-result" id="prepResult">
+              <span class="result-placeholder">?</span>
+            </div>
+          </div>
+
+          <div class="prep-actions">
+            <button id="serveBtn" class="primary-btn serve-btn" type="button" disabled>
+              Đặt lên băng chuyền
+            </button>
+            <button id="resetBtn" class="secondary-btn reset-btn" type="button" disabled>
+              Làm lại
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Always-visible Compact Recipe Board -->
+      <aside class="kitchen-box recipe-box" aria-label="Bảng công thức">
+        <div class="box-title">
+          <span>Bảng công thức</span>
+          <small>Dễ nhớ</small>
+        </div>
+        <ul class="recipe-list" id="recipeList">
+          <li class="recipe-item" data-dish="onigiri">
+            <span class="recipe-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="32" height="32">
+                <path d="M18 5 C23 5, 31 19, 30 26 C29 30, 24 31, 18 31 C12 31, 7 30, 6 26 C5 19, 13 5, 18 5 Z" fill="#FFFFFF" stroke="#5A3921" stroke-width="2" />
+                <rect x="12" y="21" width="12" height="10" rx="2" fill="#234231" />
+                <circle cx="15" cy="15" r="1.2" fill="#5A3921" />
+                <circle cx="21" cy="15" r="1.2" fill="#5A3921" />
+                <path d="M16.5 17.5 Q18 19 19.5 17.5" fill="none" stroke="#5A3921" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="recipe-info">
+              <strong>Cơm nắm (Onigiri)</strong>
+              <span>Cơm + Rong biển</span>
+            </div>
+            <span class="recipe-price">25k</span>
+          </li>
+
+          <li class="recipe-item" data-dish="salmon_sushi">
+            <span class="recipe-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="32" height="32">
+                <ellipse cx="18" cy="24" rx="12" ry="6.5" fill="#FFFFFF" stroke="#5A3921" stroke-width="2" />
+                <path d="M5 22 C7 11, 29 11, 31 22 C24 24, 12 24, 5 22 Z" fill="#FF784F" stroke="#5A3921" stroke-width="2" />
+                <path d="M11 16 L14 21 M17 15 L20 21 M23 16 L26 21" stroke="#FFE3D6" stroke-width="1.9" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="recipe-info">
+              <strong>Sushi Cá hồi</strong>
+              <span>Cơm + Cá hồi</span>
+            </div>
+            <span class="recipe-price">35k</span>
+          </li>
+
+          <li class="recipe-item" data-dish="shrimp_sushi">
+            <span class="recipe-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="32" height="32">
+                <ellipse cx="17" cy="24" rx="11" ry="6" fill="#FFFFFF" stroke="#5A3921" stroke-width="2" />
+                <path d="M27 21 L34 15 L33 23 Z" fill="#E84A5F" stroke="#5A3921" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M6 21 C9 12, 24 12, 29 21 C22 23, 12 23, 6 21 Z" fill="#FF9270" stroke="#5A3921" stroke-width="2" />
+                <path d="M12 16 L14 21 M19 15 L20 21" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="recipe-info">
+              <strong>Sushi Tôm</strong>
+              <span>Cơm + Tôm</span>
+            </div>
+            <span class="recipe-price">40k</span>
+          </li>
+        </ul>
+      </aside>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
